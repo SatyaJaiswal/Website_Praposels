@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Techtadka - Website Enhancement Proposal</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
         
         * {
             margin: 0;
@@ -223,6 +223,139 @@
             justify-content: center;
             font-size: 12px;
         }
+
+        .pricing-section {
+            margin-bottom: 35px;
+        }
+
+        .pricing-section h2::before {
+            content: '💰';
+        }
+
+        .pricing-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border: 3px solid #e9ecef;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(52, 152, 219, 0.15);
+            border-color: #3498db;
+        }
+
+        .price-header {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.7; }
+        }
+
+        .price-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .price-header h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .price-amount {
+            font-size: 3.5em;
+            font-weight: 800;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .price-subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .price-content {
+            padding: 30px;
+        }
+
+        .included-section {
+            margin-bottom: 25px;
+        }
+
+        .included-section h4 {
+            color: #2c3e50;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .included-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .included-list li {
+            padding: 10px 0;
+            font-size: 1.05em;
+            color: #2c3e50;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .additional-note {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4e7ed 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .note-icon {
+            font-size: 1.5em;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .note-content {
+            color: #2c3e50;
+            font-size: 1em;
+            line-height: 1.6;
+        }
         
         .contact-section {
             background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
@@ -312,6 +445,9 @@
             .content { padding: 25px; }
             .features-grid { grid-template-columns: 1fr; }
             .contact-info { flex-direction: column; gap: 15px; }
+            .price-amount { font-size: 2.5em; }
+            .price-header h3 { font-size: 1.4em; }
+            .additional-note { flex-direction: column; gap: 10px; }
         }
     </style>
 </head>
@@ -378,6 +514,39 @@
                 </div>
             </div>
             
+            <div class="pricing-section">
+                <h2>Complete Package Pricing</h2>
+                <div class="pricing-card">
+                    <div class="price-header">
+                        <div class="price-icon">💎</div>
+                        <h3>All-in-One Package</h3>
+                        <div class="price-amount">₹12,000</div>
+                        <div class="price-subtitle">Complete Solution</div>
+                    </div>
+                    <div class="price-content">
+                        <div class="included-section">
+                            <h4>🎁 What's Included:</h4>
+                            <ul class="included-list">
+                                <li>✅ All features mentioned above</li>
+                                <li>✅ Professional website design & development</li>
+                                <li>✅ <strong>FREE Server Hosting for 1 Year</strong></li>
+                                <li>✅ Mobile responsive design</li>
+                                <li>✅ Basic SEO optimization</li>
+                                <li>✅ Admin panel for easy management</li>
+                                <li>✅ Technical support & maintenance</li>
+                            </ul>
+                        </div>
+                        <div class="additional-note">
+                            <div class="note-icon">📝</div>
+                            <div class="note-content">
+                                <strong>Additional Features:</strong><br>
+                                Any extra customizations or additional features requested after completion will be charged separately based on requirements.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
             <div class="why-choose">
                 <h2>Why Choose Techtadka?</h2>
                 <ul class="benefits-list">
@@ -417,7 +586,7 @@
         });
         
         // Add smooth hover animations
-        document.querySelectorAll('.feature-card').forEach(card => {
+        document.querySelectorAll('.feature-card, .pricing-card').forEach(card => {
             card.addEventListener('mouseenter', function() {
                 this.style.transform = 'translateY(-8px) scale(1.02)';
             });
@@ -426,7 +595,17 @@
                 this.style.transform = 'translateY(0) scale(1)';
             });
         });
+
+        // Add sparkle animation to price
+        const priceAmount = document.querySelector('.price-amount');
+        if (priceAmount) {
+            setInterval(() => {
+                priceAmount.style.textShadow = '2px 2px 4px rgba(0,0,0,0.2), 0 0 10px rgba(255,255,255,0.5)';
+                setTimeout(() => {
+                    priceAmount.style.textShadow = '2px 2px 4px rgba(0,0,0,0.2)';
+                }, 500);
+            }, 2000);
+        }
     </script>
 </body>
 </html>
-
